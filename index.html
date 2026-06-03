@@ -19,14 +19,8 @@
     --sage-light: #C5D4B8;
     --offwhite: #FAFAF7;
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html {
-    scroll-behavior: smooth;
-    -webkit-font-smoothing: antialiased;
-  }
-
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
   body {
     font-family: 'DM Sans', sans-serif;
     color: var(--charcoal);
@@ -35,8 +29,6 @@
     font-weight: 400;
     line-height: 1.6;
   }
-
-  /* ── Grain overlay ── */
   body::after {
     content: '';
     position: fixed;
@@ -46,498 +38,187 @@
     z-index: 9999;
     background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-
   .serif { font-family: 'Cormorant Garamond', serif; }
 
-  /* ── NAV ── */
+  /* NAV */
   nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 100;
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     padding: 1.5rem 3rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: transparent;
-    transition: background 0.4s, backdrop-filter 0.4s;
+    display: flex; justify-content: space-between; align-items: center;
+    background: transparent; transition: background 0.4s, backdrop-filter 0.4s;
   }
-  nav.scrolled {
-    background: rgba(244, 239, 230, 0.9);
-    backdrop-filter: blur(12px);
-  }
-  .nav-logo {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.3rem;
-    font-weight: 600;
-    color: var(--forest);
-    letter-spacing: 0.02em;
-  }
+  nav.scrolled { background: rgba(244, 239, 230, 0.9); backdrop-filter: blur(12px); }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--forest); letter-spacing: 0.02em; }
   .nav-links { display: flex; gap: 2.5rem; align-items: center; }
-  .nav-links a {
-    font-size: 0.82rem;
-    font-weight: 500;
-    text-decoration: none;
-    color: var(--charcoal);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transition: color 0.3s;
-  }
+  .nav-links a { font-size: 0.82rem; font-weight: 500; text-decoration: none; color: var(--charcoal); letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.3s; }
   .nav-links a:hover { color: var(--copper); }
-  .nav-cta {
-    font-size: 0.78rem !important;
-    background: var(--forest);
-    color: white !important;
-    padding: 0.6rem 1.6rem;
-    border-radius: 0;
-    letter-spacing: 0.1em !important;
-    transition: background 0.3s !important;
-  }
+  .nav-cta { font-size: 0.78rem !important; background: var(--forest); color: white !important; padding: 0.6rem 1.6rem; letter-spacing: 0.1em !important; transition: background 0.3s !important; }
   .nav-cta:hover { background: var(--forest-deep) !important; }
 
-  /* ── HERO ── */
+  /* HERO — Screen 1: Trigger-based */
   .hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    position: relative;
-    background: var(--cream);
-    overflow: hidden;
+    min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+    position: relative; background: var(--cream); overflow: hidden;
   }
   .hero-text {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 8rem 5rem 6rem 6rem;
-    position: relative;
-    z-index: 2;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 5rem 6rem 6rem; position: relative; z-index: 2;
   }
-  .hero-tagline {
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--copper);
-    font-weight: 500;
-    margin-bottom: 2rem;
-  }
+  .hero-tagline { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--copper); font-weight: 500; margin-bottom: 2rem; }
   .hero h1 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.8rem, 4.5vw, 4.5rem);
-    font-weight: 400;
-    line-height: 1.1;
-    color: var(--forest-deep);
-    margin-bottom: 1.8rem;
-    max-width: 520px;
+    font-size: clamp(2.8rem, 4.5vw, 4.5rem); font-weight: 400; line-height: 1.1;
+    color: var(--forest-deep); margin-bottom: 1.8rem; max-width: 520px;
   }
-  .hero h1 em {
-    font-style: italic;
-    color: var(--copper);
-  }
-  .hero-sub {
-    font-size: 1.05rem;
-    line-height: 1.7;
-    color: #555;
-    max-width: 400px;
-    margin-bottom: 2.8rem;
-  }
+  .hero h1 em { font-style: italic; color: var(--copper); }
+  .hero-sub { font-size: 1.05rem; line-height: 1.7; color: #555; max-width: 400px; margin-bottom: 2.8rem; }
+  .hero-proof { font-size: 0.82rem; color: var(--sage); margin-bottom: 2rem; letter-spacing: 0.02em; }
+  .hero-proof strong { color: var(--forest); }
   .hero-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    background: var(--forest);
-    color: white;
-    padding: 1rem 2.4rem;
-    text-decoration: none;
-    font-size: 0.82rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    transition: all 0.4s;
-    align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    background: var(--forest); color: white; padding: 1rem 2.4rem;
+    text-decoration: none; font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase; transition: all 0.4s; align-self: flex-start;
   }
-  .hero-cta:hover {
-    background: var(--forest-deep);
-    gap: 1.2rem;
-  }
-  .hero-cta svg {
-    width: 16px;
-    height: 16px;
-    transition: transform 0.3s;
-  }
+  .hero-cta:hover { background: var(--forest-deep); gap: 1.2rem; }
+  .hero-cta svg { width: 16px; height: 16px; transition: transform 0.3s; }
   .hero-cta:hover svg { transform: translateX(3px); }
-
   .hero-visual {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--forest-deep);
-    overflow: hidden;
+    position: relative; display: flex; align-items: center; justify-content: center;
+    background: var(--forest-deep); overflow: hidden;
   }
   .hero-visual::before {
-    content: '';
-    position: absolute;
-    inset: 0;
+    content: ''; position: absolute; inset: 0;
     background: radial-gradient(ellipse at 40% 50%, rgba(139,94,60,0.15) 0%, transparent 70%);
   }
   .hero-visual img {
-    width: 75%;
-    max-width: 480px;
-    height: auto;
-    object-fit: contain;
-    position: relative;
-    z-index: 1;
-    filter: drop-shadow(0 20px 60px rgba(0,0,0,0.3));
-  }
-  .hero-botanical {
-    position: absolute;
-    bottom: -30px;
-    right: -20px;
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    border: 1px solid rgba(122,143,109,0.2);
-    z-index: 0;
+    width: 75%; max-width: 480px; height: auto; object-fit: contain;
+    position: relative; z-index: 1; filter: drop-shadow(0 20px 60px rgba(0,0,0,0.3));
   }
 
-  /* ── PROBLEM SECTION ── */
-  .problem {
-    padding: 8rem 6rem;
-    background: var(--offwhite);
-    position: relative;
+  /* SCREEN 2 — Customer Situation (Trigger) */
+  .situation {
+    padding: 8rem 6rem; background: var(--offwhite); position: relative;
   }
-  .problem::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--copper-light), transparent);
-  }
-  .problem-inner {
-    max-width: 720px;
-    margin: 0 auto;
-    text-align: center;
-  }
-  .problem-label {
-    font-size: 0.72rem;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--copper);
-    font-weight: 500;
-    margin-bottom: 2rem;
-  }
-  .problem h2 {
+  .situation::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--copper-light), transparent); }
+  .situation-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+  .section-label { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--copper); font-weight: 500; margin-bottom: 2rem; }
+  .situation h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2rem, 3.2vw, 3rem);
-    font-weight: 400;
-    line-height: 1.2;
-    color: var(--forest-deep);
-    margin-bottom: 2rem;
+    font-size: clamp(2rem, 3.2vw, 3rem); font-weight: 400; line-height: 1.2;
+    color: var(--forest-deep); margin-bottom: 2rem;
   }
-  .problem h2 em { font-style: italic; color: var(--copper); }
-  .problem-body {
-    font-size: 1.05rem;
-    line-height: 1.8;
-    color: #666;
-    max-width: 540px;
-    margin: 0 auto 3rem;
-  }
-  .problem-fact {
-    display: inline-block;
-    background: var(--cream);
-    padding: 1.2rem 2.4rem;
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.2rem;
-    font-style: italic;
-    color: var(--forest);
-    border-left: 3px solid var(--copper);
-    text-align: left;
+  .situation h2 em { font-style: italic; color: var(--copper); }
+  .situation-body { font-size: 1.05rem; line-height: 1.8; color: #666; max-width: 540px; margin: 0 auto 3rem; }
+  .situation-fact {
+    display: inline-block; background: var(--cream); padding: 1.2rem 2.4rem;
+    font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic;
+    color: var(--forest); border-left: 3px solid var(--copper); text-align: left;
   }
 
-  /* ── PRODUCTS ── */
-  .products {
-    padding: 7rem 4rem 8rem;
-    background: var(--cream);
-  }
-  .products-header {
-    text-align: center;
-    margin-bottom: 5rem;
-  }
-  .products-header .problem-label { margin-bottom: 1.5rem; }
+  /* SCREEN 3 — Choose by Moment (Products) */
+  .products { padding: 7rem 4rem 8rem; background: var(--cream); }
+  .products-header { text-align: center; margin-bottom: 3rem; }
   .products-header h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2rem, 3vw, 2.8rem);
-    font-weight: 400;
-    color: var(--forest-deep);
-    margin-bottom: 1rem;
+    font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 400; color: var(--forest-deep); margin-bottom: 1rem;
   }
-  .products-header p {
-    font-size: 1rem;
-    color: #777;
-    max-width: 440px;
-    margin: 0 auto;
+  .products-header p { font-size: 1rem; color: #777; max-width: 500px; margin: 0 auto; }
+
+  /* Moment Tabs */
+  .moment-tabs {
+    display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap;
   }
+  .moment-tab {
+    padding: 0.6rem 1.4rem; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; border: 1px solid var(--cream-warm); background: var(--offwhite);
+    color: #888; cursor: pointer; transition: all 0.3s;
+  }
+  .moment-tab:hover, .moment-tab.active { border-color: var(--copper); color: var(--copper); background: white; }
 
   .products-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 2.5rem;
-    max-width: 1200px;
-    margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2.5rem; max-width: 1200px; margin: 0 auto;
   }
   .product-card {
-    background: var(--offwhite);
-    padding: 0;
+    background: var(--offwhite); padding: 0;
     transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    cursor: pointer;
-    position: relative;
-    overflow: hidden;
+    cursor: pointer; position: relative; overflow: hidden;
   }
   .product-card:hover { transform: translateY(-6px); }
   .product-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.08);
-    opacity: 0;
-    transition: opacity 0.4s;
-    pointer-events: none;
+    content: ''; position: absolute; inset: 0;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08); opacity: 0; transition: opacity 0.4s; pointer-events: none;
   }
   .product-card:hover::after { opacity: 1; }
-
-  .product-img-wrap {
-    aspect-ratio: 4/3;
-    overflow: hidden;
-    background: var(--cream-warm);
-    position: relative;
-  }
-  .product-img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  }
+  .product-img-wrap { aspect-ratio: 4/3; overflow: hidden; background: var(--cream-warm); position: relative; }
+  .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
   .product-card:hover .product-img-wrap img { transform: scale(1.05); }
-
-  .product-info {
-    padding: 1.8rem 2rem 2rem;
+  .product-moment {
+    position: absolute; top: 1rem; left: 1rem; background: rgba(42,59,42,0.85);
+    color: white; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.3rem 0.8rem; font-weight: 500; backdrop-filter: blur(4px);
   }
-  .product-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--forest-deep);
-    margin-bottom: 0.5rem;
-    line-height: 1.3;
-  }
-  .product-subtitle {
-    font-size: 0.82rem;
-    color: var(--copper);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    font-weight: 500;
-    margin-bottom: 1rem;
-  }
-  .product-desc {
-    font-size: 0.92rem;
-    line-height: 1.65;
-    color: #666;
-    margin-bottom: 1.2rem;
-  }
-  .product-bullets {
-    list-style: none;
-    padding: 0;
-    margin-bottom: 1.5rem;
-  }
-  .product-bullets li {
-    font-size: 0.82rem;
-    color: #777;
-    padding: 0.35rem 0;
-    padding-left: 1.2rem;
-    position: relative;
-    line-height: 1.5;
-  }
-  .product-bullets li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.65rem;
-    width: 5px;
-    height: 5px;
-    background: var(--sage);
-    border-radius: 50%;
-  }
+  .product-info { padding: 1.8rem 2rem 2rem; }
+  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--forest-deep); margin-bottom: 0.5rem; line-height: 1.3; }
+  .product-subtitle { font-size: 0.82rem; color: var(--copper); letter-spacing: 0.05em; text-transform: uppercase; font-weight: 500; margin-bottom: 1rem; }
+  .product-desc { font-size: 0.92rem; line-height: 1.65; color: #666; margin-bottom: 1.2rem; }
+  .product-proof { display: flex; gap: 1.5rem; margin-bottom: 1.2rem; flex-wrap: wrap; }
+  .product-proof-item { font-size: 0.75rem; color: var(--sage); display: flex; align-items: center; gap: 0.4rem; }
+  .product-proof-item svg { width: 14px; height: 14px; }
+  .product-bullets { list-style: none; padding: 0; margin-bottom: 1.5rem; }
+  .product-bullets li { font-size: 0.82rem; color: #777; padding: 0.35rem 0; padding-left: 1.2rem; position: relative; line-height: 1.5; }
+  .product-bullets li::before { content: ''; position: absolute; left: 0; top: 0.65rem; width: 5px; height: 5px; background: var(--sage); border-radius: 50%; }
   .product-shop {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--forest);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: gap 0.3s, color 0.3s;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 0.2rem;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.78rem; font-weight: 500; color: var(--forest); letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none; transition: gap 0.3s, color 0.3s;
+    border-bottom: 1px solid transparent; padding-bottom: 0.2rem;
   }
-  .product-shop:hover {
-    color: var(--copper);
-    gap: 0.8rem;
-    border-bottom-color: var(--copper);
-  }
+  .product-shop:hover { color: var(--copper); gap: 0.8rem; border-bottom-color: var(--copper); }
 
-  /* ── TRUST ── */
-  .trust {
-    padding: 7rem 6rem;
-    background: var(--forest-deep);
-    color: white;
-    position: relative;
-    overflow: hidden;
-  }
-  .trust::before {
-    content: '';
-    position: absolute;
-    top: -100px;
-    right: -100px;
-    width: 400px;
-    height: 400px;
-    border-radius: 50%;
-    border: 1px solid rgba(122,143,109,0.15);
-  }
-  .trust-inner {
-    max-width: 1000px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 6rem;
-    align-items: center;
-  }
-  .trust-text .problem-label { color: var(--sage-light); }
-  .trust h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2rem, 3vw, 2.8rem);
-    font-weight: 400;
-    margin-bottom: 1.5rem;
-    line-height: 1.2;
-  }
+  /* SCREEN 4 — Trust (Anxiety Reducers) */
+  .trust { padding: 7rem 6rem; background: var(--forest-deep); color: white; position: relative; overflow: hidden; }
+  .trust::before { content: ''; position: absolute; top: -100px; right: -100px; width: 400px; height: 400px; border-radius: 50%; border: 1px solid rgba(122,143,109,0.15); }
+  .trust-inner { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+  .trust-text .section-label { color: var(--sage-light); }
+  .trust h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3vw, 2.8rem); font-weight: 400; margin-bottom: 1.5rem; line-height: 1.2; }
   .trust h2 em { font-style: italic; color: var(--copper-light); }
-  .trust p {
-    font-size: 1rem;
-    line-height: 1.8;
-    color: rgba(255,255,255,0.7);
-    max-width: 420px;
-  }
-  .trust-items {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5rem;
-  }
-  .trust-item {
-    position: relative;
-    padding-left: 0;
-  }
-  .trust-icon {
-    width: 36px;
-    height: 36px;
-    margin-bottom: 1rem;
-    opacity: 0.8;
-  }
-  .trust-item h4 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.15rem;
-    font-weight: 500;
-    margin-bottom: 0.4rem;
-    color: rgba(255,255,255,0.95);
-  }
-  .trust-item p {
-    font-size: 0.85rem;
-    line-height: 1.6;
-    color: rgba(255,255,255,0.55);
-  }
+  .trust p { font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,0.7); max-width: 420px; }
+  .trust-items { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .trust-item { position: relative; }
+  .trust-icon { width: 36px; height: 36px; margin-bottom: 1rem; opacity: 0.8; }
+  .trust-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; font-weight: 500; margin-bottom: 0.4rem; color: rgba(255,255,255,0.95); }
+  .trust-item p { font-size: 0.85rem; line-height: 1.6; color: rgba(255,255,255,0.55); }
 
-  /* ── FINAL CTA ── */
-  .final-cta {
-    padding: 8rem 6rem;
-    background: var(--cream);
-    text-align: center;
-    position: relative;
-  }
-  .final-cta::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--copper-light), transparent);
-  }
-  .final-cta h2 {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(2.2rem, 3.5vw, 3.2rem);
-    font-weight: 400;
-    color: var(--forest-deep);
-    margin-bottom: 1.2rem;
-    line-height: 1.15;
-  }
-  .final-cta p {
-    font-size: 1.05rem;
-    color: #777;
-    max-width: 440px;
-    margin: 0 auto 2.5rem;
-  }
+  /* SCREEN 5 — Final CTA */
+  .final-cta { padding: 8rem 6rem; background: var(--cream); text-align: center; position: relative; }
+  .final-cta::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--copper-light), transparent); }
+  .final-cta h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 3.5vw, 3.2rem); font-weight: 400; color: var(--forest-deep); margin-bottom: 1.2rem; line-height: 1.15; }
+  .final-cta h2 em { font-style: italic; color: var(--copper); }
+  .final-cta p { font-size: 1.05rem; color: #777; max-width: 440px; margin: 0 auto 1rem; }
+  .final-cta .microcopy { font-size: 0.85rem; color: var(--sage); margin-bottom: 2.5rem; }
   .final-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.8rem;
-    background: var(--forest);
-    color: white;
-    padding: 1.1rem 3rem;
-    text-decoration: none;
-    font-size: 0.85rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    transition: all 0.4s;
+    display: inline-flex; align-items: center; gap: 0.8rem;
+    background: var(--forest); color: white; padding: 1.1rem 3rem;
+    text-decoration: none; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase; transition: all 0.4s;
   }
-  .final-btn:hover {
-    background: var(--forest-deep);
-    gap: 1.2rem;
-  }
+  .final-btn:hover { background: var(--forest-deep); gap: 1.2rem; }
 
-  /* ── FOOTER ── */
+  /* FOOTER */
   footer {
-    padding: 3rem 6rem;
-    background: var(--forest-deep);
-    color: rgba(255,255,255,0.4);
-    font-size: 0.78rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    padding: 3rem 6rem; background: var(--forest-deep); color: rgba(255,255,255,0.4);
+    font-size: 0.78rem; display: flex; justify-content: space-between; align-items: center;
   }
-  footer a {
-    color: rgba(255,255,255,0.5);
-    text-decoration: none;
-    transition: color 0.3s;
-  }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.3s; }
   footer a:hover { color: var(--copper-light); }
   .footer-links { display: flex; gap: 2rem; }
 
-  /* ── ANIMATIONS ── */
-  .reveal {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  .reveal.animate-in {
-    animation: revealUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-  }
-  @keyframes revealUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  /* ANIMATIONS */
+  .reveal { opacity: 1; transform: translateY(0); }
+  .reveal.animate-in { animation: revealUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+  @keyframes revealUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
   .reveal-delay-1 { animation-delay: 0.1s; }
   .reveal-delay-2 { animation-delay: 0.2s; }
   .reveal-delay-3 { animation-delay: 0.3s; }
@@ -545,7 +226,7 @@
   .reveal-delay-5 { animation-delay: 0.5s; }
   .reveal-delay-6 { animation-delay: 0.6s; }
 
-  /* ── RESPONSIVE ── */
+  /* RESPONSIVE */
   @media (max-width: 1024px) {
     .hero { grid-template-columns: 1fr; min-height: auto; }
     .hero-text { padding: 8rem 3rem 4rem; }
@@ -557,19 +238,12 @@
     nav { padding: 1rem 1.5rem; }
     .nav-links { gap: 1.5rem; }
     .hero-text { padding: 7rem 2rem 3rem; }
-    .problem, .trust, .final-cta { padding: 5rem 2rem; }
+    .situation, .trust, .final-cta { padding: 5rem 2rem; }
     .products { padding: 5rem 1.5rem; }
     .trust-items { grid-template-columns: 1fr; gap: 2rem; }
     footer { flex-direction: column; gap: 1rem; text-align: center; padding: 2rem 2rem; }
-  }
-
-  /* ── DECORATIVE ── */
-  .leaf-accent {
-    position: absolute;
-    width: 120px;
-    height: 120px;
-    opacity: 0.04;
-    pointer-events: none;
+    .moment-tabs { gap: 0.5rem; }
+    .moment-tab { font-size: 0.7rem; padding: 0.5rem 1rem; }
   }
 </style>
 </head>
@@ -580,61 +254,90 @@
   <div class="nav-logo serif">Raspberry Roots</div>
   <div class="nav-links">
     <a href="#teas">Teas</a>
-    <a href="#story">Our Promise</a>
+    <a href="#promise">Our Promise</a>
     <a href="https://www.walmart.com/search?q=Raspberry+Roots+tea" class="nav-cta" target="_blank">Shop Walmart</a>
   </div>
 </nav>
 
-<!-- HERO -->
+<!-- ═══════════════════════════════════════════ -->
+<!-- SCREEN 1 — HERO (Trigger-based)           -->
+<!-- Purpose: immediate relevance, one promise  -->
+<!-- Visitor Q: "Is this for me?"               -->
+<!-- ═══════════════════════════════════════════ -->
 <section class="hero">
   <div class="hero-text">
     <div class="hero-tagline">Real Botanical Tea</div>
-    <h1>Tea with ingredients you <em>don't</em> have to decode</h1>
-    <p class="hero-sub">No "natural flavors." No mystery powder. Just real botanicals packed by hand into every bag.</p>
+    <h1>You read the ingredients on your tea. <em>You wish you hadn't.</em></h1>
+    <p class="hero-sub">Made from real botanicals. No "natural flavors." No mystery powder. Just tea you can trust in every cup.</p>
+    <div class="hero-proof">
+      <strong>Zero synthetic compounds.</strong> Every ingredient listed. Hand-packed in the USA.
+    </div>
     <a href="#teas" class="hero-cta">
-      Explore Our Teas
+      Find Your Blend
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
     </a>
   </div>
   <div class="hero-visual">
-    <img src="images/earl-grey.jpg" alt="Raspberry Roots tea collection" style="object-fit:cover;width:100%;height:100%;">
-    <div class="hero-botanical"></div>
+    <img src="images/earl-grey.jpg" alt="Raspberry Roots Velvet Earl Grey tea bundle">
   </div>
 </section>
 
-<!-- PROBLEM -->
-<section class="problem">
-  <div class="problem-inner reveal">
-    <div class="problem-label">The Problem</div>
+<!-- ═══════════════════════════════════════════ -->
+<!-- SCREEN 2 — CUSTOMER SITUATION (Trigger)    -->
+<!-- Purpose: reflect why they arrived           -->
+<!-- Visitor Q: "Do they understand my problem?" -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="situation">
+  <div class="situation-inner reveal">
+    <div class="section-label">The Moment You Searched</div>
     <h2>Most "natural" teas have the same ingredients as <em>candy</em></h2>
-    <p class="problem-body">Flip over any tea box. See "natural flavors"? That's a regulatory loophole — it can mean lab-made chemicals. You've been drinking flavored water in different packaging. We got tired of that.</p>
-    <div class="problem-fact">"Natural flavor" can legally mean 80+ synthetic compounds. Raspberry Roots uses <strong>zero</strong>.</div>
+    <p class="situation-body">Flip over any tea box. See "natural flavors"? That's a regulatory loophole — it can mean lab-made chemicals. You've been drinking flavored water in different packaging. You searched for something better because you're tired of not knowing what's in your cup.</p>
+    <div class="situation-fact">"Natural flavor" can legally mean 80+ synthetic compounds. Raspberry Roots uses <strong>zero</strong>.</div>
   </div>
 </section>
 
-<!-- PRODUCTS -->
+<!-- ═══════════════════════════════════════════ -->
+<!-- SCREEN 3 — CHOOSE BY MOMENT (Products)     -->
+<!-- Purpose: reduce choice anxiety              -->
+<!-- Visitor Q: "What should I choose?"          -->
+<!-- ═══════════════════════════════════════════ -->
 <section class="products" id="teas">
   <div class="products-header reveal">
-    <div class="problem-label">Our Collection</div>
-    <h2>Seven blends. Real ingredients. No guessing.</h2>
-    <p>Each blend is hand-packed in the USA with loose-leaf tea and real botanicals — never mystery powder.</p>
+    <div class="section-label">Pick the Moment</div>
+    <h2>Choose tea for how you want to feel</h2>
+    <p>Seven blends, real ingredients. Pick by the moment — not by memorizing tea categories.</p>
+  </div>
+
+  <div class="moment-tabs">
+    <button class="moment-tab active" data-filter="all">All Blends</button>
+    <button class="moment-tab" data-filter="morning">Morning Start</button>
+    <button class="moment-tab" data-filter="afternoon">Afternoon Reset</button>
+    <button class="moment-tab" data-filter="evening">Evening Calm</button>
+    <button class="moment-tab" data-filter="comfort">Cozy Comfort</button>
   </div>
 
   <div class="products-grid">
 
-    <!-- Velvet Earl Grey -->
-    <div class="product-card reveal reveal-delay-1">
+    <!-- Velvet Earl Grey — Morning -->
+    <div class="product-card reveal reveal-delay-1" data-moment="morning afternoon">
       <div class="product-img-wrap">
-        <img src="https://picsum.photos/seed/earlgrey/480/360" alt="Velvet Earl Grey Tea">
+        <img src="images/earl-grey.jpg" alt="Velvet Earl Grey Tea">
+        <div class="product-moment">Morning · Afternoon</div>
       </div>
       <div class="product-info">
         <div class="product-name serif">Velvet Earl Grey</div>
         <div class="product-subtitle">Ceylon Black · Bergamot · Vanilla</div>
-        <p class="product-desc">Bright citrus bergamot balanced by cornflower petals, orange peel, and a velvety vanilla finish. The classic, perfected.</p>
-        <ul class="product-bullets">
-          <li>60 biodegradable tea bags · 3-pack with honey & tongs</li>
-          <li>Medium-high caffeine · London Fog ready</li>
-        </ul>
+        <p class="product-desc">Bright citrus bergamot balanced by cornflower petals, orange peel, and a velvety vanilla finish. The classic, perfected — your morning ritual or afternoon London Fog.</p>
+        <div class="product-proof">
+          <span class="product-proof-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            60 tea bags · 3-pack
+          </span>
+          <span class="product-proof-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            Medium-high caffeine
+          </span>
+        </div>
         <a href="https://www.walmart.com/search?q=Raspberry+Roots+Velvet+Earl+Grey" class="product-shop" target="_blank">
           Shop on Walmart
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -642,19 +345,26 @@
       </div>
     </div>
 
-    <!-- Coconut Cloud -->
-    <div class="product-card reveal reveal-delay-2">
+    <!-- Coconut Cloud — Afternoon -->
+    <div class="product-card reveal reveal-delay-2" data-moment="afternoon comfort">
       <div class="product-img-wrap">
-        <img src="https://picsum.photos/seed/coconut/480/360" alt="Coconut Cloud Oolong Tea">
+        <img src="images/coconut-cloud.jpg" alt="Coconut Cloud Oolong Tea">
+        <div class="product-moment">Afternoon · Comfort</div>
       </div>
       <div class="product-info">
         <div class="product-name serif">Coconut Cloud</div>
         <div class="product-subtitle">Ti Kwan Yin Oolong · Coconut</div>
-        <p class="product-desc">Silky oolong with real coconut flakes. A tropical, dessert-like cup — creamy enough to skip the milk.</p>
-        <ul class="product-bullets">
-          <li>20 eco tea bags with bamboo tongs</li>
-          <li>Medium caffeine · Rich in antioxidants</li>
-        </ul>
+        <p class="product-desc">Silky oolong with real coconut flakes. A tropical, dessert-like cup — creamy enough to skip the milk. Your afternoon escape.</p>
+        <div class="product-proof">
+          <span class="product-proof-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            20 eco tea bags
+          </span>
+          <span class="product-proof-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            Medium caffeine
+          </span>
+        </div>
         <a href="https://www.walmart.com/search?q=Raspberry+Roots+Coconut+Cloud+Oolong" class="product-shop" target="_blank">
           Shop on Walmart
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -662,19 +372,26 @@
       </div>
     </div>
 
-    <!-- Wild Blueberry -->
-    <div class="product-card reveal reveal-delay-3">
+    <!-- Wild Blueberry — Morning -->
+    <div class="product-card reveal reveal-delay-3" data-moment="morning afternoon">
       <div class="product-img-wrap">
-        <img src="https://picsum.photos/seed/blueberry/480/360" alt="Wild Blueberry Black Tea">
+        <img src="images/blueberry.jpg" alt="Wild Blueberry Black Tea">
+        <div class="product-moment">Morning · Afternoon</div>
       </div>
       <div class="product-info">
         <div class="product-name serif">Wild Blueberry</div>
         <div class="product-subtitle">Organic Black · Blueberry Leaves</div>
-        <p class="product-desc">Sweet-tart wild blueberry meets smooth malty black tea. Bold, fruity, and bright — certified organic.</p>
-        <ul class="product-bullets">
-          <li>20 eco tea bags · Certified organic blend</li>
-          <li>Natural caffeine · Antioxidant rich</li>
-        </ul>
+        <p class="product-desc">Sweet-tart wild blueberry meets smooth malty black tea. Bold, fruity, and bright — certified organic for your morning boost.</p>
+        <div class="product-proof">
+          <span class="product-proof-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            20 eco tea bags
+          </span>
+          <span class="product-proof-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            Certified organic
+          </span>
+        </div>
         <a href="https://www.walmart.com/search?q=Raspberry+Roots+Wild+Blueberry+Tea" class="product-shop" target="_blank">
           Shop on Walmart
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -682,19 +399,26 @@
       </div>
     </div>
 
-    <!-- Spiced Bombay -->
-    <div class="product-card reveal reveal-delay-4">
+    <!-- Spiced Bombay — Comfort -->
+    <div class="product-card reveal reveal-delay-4" data-moment="comfort morning">
       <div class="product-img-wrap">
-        <img src="https://picsum.photos/seed/bombay/480/360" alt="Spiced Bombay Chai Tea">
+        <img src="images/spiced-bombay.jpg" alt="Spiced Bombay Chai Tea">
+        <div class="product-moment">Comfort · Morning</div>
       </div>
       <div class="product-info">
         <div class="product-name serif">Spiced Bombay</div>
         <div class="product-subtitle">Ceylon Black · Cardamom · Cinnamon</div>
-        <p class="product-desc">Bold Ceylon chai with cardamom, cinnamon, cloves, and ginger. Warm spice, smooth finish. Chai latte essential.</p>
-        <ul class="product-bullets">
-          <li>20 biodegradable tea bags with bamboo tongs</li>
-          <li>High caffeine · Versatile hot or iced</li>
-        </ul>
+        <p class="product-desc">Bold Ceylon chai with cardamom, cinnamon, cloves, and ginger. Warm spice, smooth finish. Your cozy morning essential.</p>
+        <div class="product-proof">
+          <span class="product-proof-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            20 biodegradable bags
+          </span>
+          <span class="product-proof-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            High caffeine
+          </span>
+        </div>
         <a href="https://www.walmart.com/search?q=Raspberry+Roots+Spiced+Bombay+Chai" class="product-shop" target="_blank">
           Shop on Walmart
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -702,19 +426,26 @@
       </div>
     </div>
 
-    <!-- Masala Bengal -->
-    <div class="product-card reveal reveal-delay-5">
+    <!-- Masala Bengal — Comfort -->
+    <div class="product-card reveal reveal-delay-5" data-moment="comfort morning">
       <div class="product-img-wrap">
-        <img src="https://picsum.photos/seed/masala/480/360" alt="Masala Bengal Chai Tea">
+        <img src="images/masala-bengal.jpg" alt="Masala Bengal Chai Tea">
+        <div class="product-moment">Comfort · Morning</div>
       </div>
       <div class="product-info">
         <div class="product-name serif">Masala Bengal</div>
         <div class="product-subtitle">Assam Black · Six-Spice Masala</div>
         <p class="product-desc">Malty Assam layered with ginger, cinnamon, cardamom, cloves, nutmeg, and pepper. Finished with vanilla. Spice market in a cup.</p>
-        <ul class="product-bullets">
-          <li>20 eco tea bags with bamboo tongs</li>
-          <li>Strong caffeine · Hand-packed in USA</li>
-        </ul>
+        <div class="product-proof">
+          <span class="product-proof-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            20 eco tea bags
+          </span>
+          <span class="product-proof-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            Strong caffeine
+          </span>
+        </div>
         <a href="https://www.walmart.com/search?q=Raspberry+Roots+Masala+Bengal+Chai" class="product-shop" target="_blank">
           Shop on Walmart
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -722,19 +453,26 @@
       </div>
     </div>
 
-    <!-- Jasmine Garden -->
-    <div class="product-card reveal reveal-delay-6">
+    <!-- Jasmine Garden — Afternoon -->
+    <div class="product-card reveal reveal-delay-6" data-moment="afternoon evening">
       <div class="product-img-wrap">
-        <img src="https://picsum.photos/seed/jasmine/480/360" alt="Jasmine Green Tea">
+        <img src="images/jasmine.jpg" alt="Jasmine Green Tea">
+        <div class="product-moment">Afternoon · Evening</div>
       </div>
       <div class="product-info">
         <div class="product-name serif">Jasmine Garden</div>
         <div class="product-subtitle">Green Tea · Jasmine Blossoms</div>
-        <p class="product-desc">Smooth green tea scented with real jasmine blossoms. Floral, clean, and calming — your daily ritual.</p>
-        <ul class="product-bullets">
-          <li>20 eco-conscious tea bags with bamboo tongs</li>
-          <li>Medium caffeine · Antioxidant rich</li>
-        </ul>
+        <p class="product-desc">Smooth green tea scented with real jasmine blossoms. Floral, clean, and calming — your daily reset ritual.</p>
+        <div class="product-proof">
+          <span class="product-proof-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            20 eco-conscious bags
+          </span>
+          <span class="product-proof-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            Medium caffeine
+          </span>
+        </div>
         <a href="https://www.walmart.com/search?q=Raspberry+Roots+Jasmine+Green+Tea" class="product-shop" target="_blank">
           Shop on Walmart
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -742,19 +480,26 @@
       </div>
     </div>
 
-    <!-- Evening Calm -->
-    <div class="product-card reveal reveal-delay-6" style="grid-column: span 1;">
+    <!-- Evening Calm — Evening -->
+    <div class="product-card reveal reveal-delay-6" data-moment="evening comfort">
       <div class="product-img-wrap">
-        <img src="https://picsum.photos/seed/calmevening/480/360" alt="Evening Calm Herbal Tea">
+        <img src="images/evening-calm.jpg" alt="Evening Calm Herbal Tea">
+        <div class="product-moment">Evening · Comfort</div>
       </div>
       <div class="product-info">
         <div class="product-name serif">Evening Calm</div>
         <div class="product-subtitle">Caffeine-Free · Chamomile · Lavender</div>
         <p class="product-desc">Chamomile, spearmint, lemon verbena, valerian root, and lavender. Zero caffeine. Pure bedtime bliss.</p>
-        <ul class="product-bullets">
-          <li>20 eco tea bags · Naturally caffeine-free</li>
-          <li>Soothing botanical blend for restful balance</li>
-        </ul>
+        <div class="product-proof">
+          <span class="product-proof-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            20 eco tea bags
+          </span>
+          <span class="product-proof-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 12 2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg>
+            Zero caffeine
+          </span>
+        </div>
         <a href="https://www.walmart.com/search?q=Raspberry+Roots+Evening+Calm+Herbal" class="product-shop" target="_blank">
           Shop on Walmart
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -765,44 +510,53 @@
   </div>
 </section>
 
-<!-- TRUST -->
-<section class="trust" id="story">
+<!-- ═══════════════════════════════════════════ -->
+<!-- SCREEN 4 — TRUST (Anxiety Reducers)        -->
+<!-- Purpose: close biggest fear before action   -->
+<!-- Visitor Q: "Can I trust this?"              -->
+<!-- ═══════════════════════════════════════════ -->
+<section class="trust" id="promise">
   <div class="trust-inner">
     <div class="trust-text reveal">
-      <div class="problem-label">Our Promise</div>
-      <h2>Small batch. <em>Real</em> botanicals. Nothing to hide.</h2>
-      <p>Every ingredient is listed. No proprietary blends. No hidden additives. Just tea the way it should be — hand-packed in the USA and shipped fresh from Walmart.</p>
+      <div class="section-label">Why It Feels Safe</div>
+      <h2>Every ingredient listed. <em>Nothing to hide.</em></h2>
+      <p>No proprietary blends. No hidden additives. Every bag tells you exactly what's inside — because you shouldn't have to decode your tea. Hand-packed in the USA and shipped fresh from Walmart.</p>
     </div>
     <div class="trust-items">
       <div class="trust-item reveal reveal-delay-1">
         <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(197,212,184,0.6)" stroke-width="1.5"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2"/><path d="m9 12 2 2 4-4"/></svg>
         <h4 class="serif">100% Real Botanicals</h4>
-        <p>Every ingredient listed. No proprietary blends. No hidden additives.</p>
+        <p>Every ingredient listed on the pouch. No proprietary blends. No hidden additives.</p>
       </div>
       <div class="trust-item reveal reveal-delay-2">
         <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(197,212,184,0.6)" stroke-width="1.5"><path d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z"/><path d="M12 6v6l4 2"/></svg>
         <h4 class="serif">Small Batch</h4>
-        <p>Made fresh. Doesn't sit in a warehouse for months.</p>
+        <p>Made fresh. Doesn't sit in a warehouse for months. Sealed in resealable pouches.</p>
       </div>
       <div class="trust-item reveal reveal-delay-3">
-        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(197,212,184,0.6)" stroke-width="1.5"><rect x="1" y="3" width="22" height="5" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
-        <h4 class="serif">Resealable Pouches</h4>
-        <p>Locked-in freshness from first cup to last.</p>
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(197,212,184,0.6)" stroke-width="1.5"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4h-4Z"/></svg>
+        <h4 class="serif">Clear Labels</h4>
+        <p>Flavor notes, caffeine level, brewing instructions, and ingredients shown before you buy.</p>
       </div>
       <div class="trust-item reveal reveal-delay-4">
-        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(197,212,184,0.6)" stroke-width="1.5"><path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"/><path d="M4 6v12c0 1.1.9 2 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4h-4Z"/></svg>
+        <svg class="trust-icon" viewBox="0 0 24 24" fill="none" stroke="rgba(197,212,184,0.6)" stroke-width="1.5"><rect x="1" y="3" width="22" height="5" rx="1"/><path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8"/><path d="M10 12h4"/></svg>
         <h4 class="serif">Ships via Walmart</h4>
-        <p>Fast delivery. Free shipping on qualifying orders. Easy returns.</p>
+        <p>Fast delivery. Free shipping on qualifying orders. Easy returns if something isn't right.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FINAL CTA -->
+<!-- ═══════════════════════════════════════════ -->
+<!-- SCREEN 5 — FINAL CTA                       -->
+<!-- Purpose: one simple action, low friction    -->
+<!-- Visitor Q: "What do I do now?"              -->
+<!-- ═══════════════════════════════════════════ -->
 <section class="final-cta">
   <div class="reveal">
-    <h2 class="serif">Your next cup should be <em>real</em></h2>
-    <p>No decoding required. Browse all seven blends on Walmart and taste the difference.</p>
+    <h2 class="serif">Start with one blend. <em>Build the ritual from there.</em></h2>
+    <p>Choose a tea for the part of your day that needs a little more calm, comfort, or focus.</p>
+    <div class="microcopy">Not sure where to start? Try Velvet Earl Grey — our most-loved blend.</div>
     <a href="https://www.walmart.com/search?q=Raspberry+Roots+tea" class="final-btn" target="_blank">
       Shop All Teas
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -814,38 +568,50 @@
 <footer>
   <div class="nav-logo serif" style="color:rgba(255,255,255,0.6)">Raspberry Roots</div>
   <div class="footer-links">
-    <a href="https://www.walmart.com" target="_blank">Walmart Store</a>
+    <a href="https://www.walmart.com/search?q=Raspberry+Roots+tea" target="_blank">Walmart Store</a>
     <a href="#teas">Our Teas</a>
-    <a href="#story">Our Promise</a>
+    <a href="#promise">Our Promise</a>
   </div>
-  <div>© 2026 Raspberry Roots. All rights reserved.</div>
+  <div>&copy; 2026 Raspberry Roots. All rights reserved.</div>
 </footer>
 
 <script>
 // Nav scroll effect
 const nav = document.getElementById('mainNav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', window.scrollY > 60);
-});
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 60); });
 
 // Scroll reveal
 const reveals = document.querySelectorAll('.reveal');
 const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('animate-in');
-    }
-  });
+  entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('animate-in'); });
 }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-
 reveals.forEach(el => observer.observe(el));
 
-// Smooth scroll for anchor links
+// Smooth scroll
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', e => {
     e.preventDefault();
     const target = document.querySelector(a.getAttribute('href'));
     if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+
+// Moment tabs filter
+const tabs = document.querySelectorAll('.moment-tab');
+const cards = document.querySelectorAll('.product-card');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    const filter = tab.dataset.filter;
+    cards.forEach(card => {
+      if (filter === 'all' || card.dataset.moment.includes(filter)) {
+        card.style.display = '';
+        card.style.opacity = '1';
+      } else {
+        card.style.opacity = '0.15';
+      }
+    });
   });
 });
 </script>
